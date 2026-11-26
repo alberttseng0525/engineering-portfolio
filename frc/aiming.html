@@ -8,8 +8,9 @@
   <link rel="stylesheet" href="../style.css?v=3">
   <style>
     .aiming-page{max-width:1120px}
-    .aiming-tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 42px}
+    .aiming-tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
     .aiming-tags span{border:1px solid #bacbd0;border-radius:99px;padding:6px 11px;font-size:12px;color:#355566;background:#f1f5f4}
+    .aiming-hero{margin-bottom:42px}
     .aiming-section{padding:42px 0;border-top:1px solid #d9e5e7}
     .aiming-section h2{font-size:clamp(25px,3.3vw,38px);letter-spacing:-.04em;margin:10px 0}
     .aiming-section>p{max-width:800px;color:var(--muted)}
@@ -53,6 +54,7 @@
     <h1>Shoot on the Move</h1>
     <p class="lead">A moving robot changes the shot before the ball leaves the shooter. Our aiming system used robot position and velocity with a measured ballistics model to choose shooter and turret setpoints while driving.</p>
     <div class="aiming-tags"><span>Real-time aiming</span><span>Trajectory optimization</span><span>240 fps shot tracking</span><span>3D velocity compensation</span></div>
+    <figure class="aiming-figure aiming-hero"><video controls playsinline preload="metadata" poster="../assets/frc/sotm-practice-poster.jpg" aria-label="FRC robot practice with shots taken while moving"><source src="../assets/frc/sotm-practice.mp4" type="video/mp4">Your browser does not support this video.</video><figcaption>2026 practice · Robot driving and shooting on the move.</figcaption></figure>
 
     <section class="aiming-section">
       <div class="kicker">SYSTEM OVERVIEW</div>
