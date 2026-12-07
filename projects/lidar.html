@@ -1,75 +1,102 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A school robotics project using LiDAR geometry, Wi-Fi, and mecanum control to follow a moving vacuum and work toward repeatable return-to-start.">
-  <title>LiDAR Robot That Follows a Target · Po Chun Tseng Engineering</title>
-  <link rel="stylesheet" href="../style.css?v=3">
-  <style>
-    .robot-page{max-width:1120px}.robot-hero{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;margin:24px 0 46px}.robot-hero img{width:100%;height:460px;object-fit:contain;background:#e8e2d9;border-radius:16px;border:1px solid #9aaeb5;box-shadow:0 16px 38px #1c303a24}.robot-page h2{font-size:clamp(25px,3.3vw,38px);letter-spacing:-.04em}.robot-lead{max-width:650px;color:var(--muted);font-size:18px}.robot-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.robot-tags span{border:1px solid #bacbd0;border-radius:99px;padding:6px 11px;font-size:12px;color:#355566;background:#f1f5f4}.robot-section{padding:40px 0;border-top:1px solid #d9e5e7}.robot-gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px}.robot-gallery figure{margin:0;padding:12px;background:#18262c;border:1px solid #34474e;border-radius:16px;box-shadow:0 14px 34px #1c303a24}.robot-gallery img{display:block;width:100%;height:390px;object-fit:contain;background:#dce5e8;border:1px solid #71848b;border-radius:8px}.robot-gallery figcaption{font-size:13px;color:#e1e9eb;margin:10px 3px 3px}.robot-video{width:100%;max-height:720px;aspect-ratio:9/16;object-fit:contain;background:#152027;border-radius:16px}.robot-video-wrap{max-width:430px;margin:22px auto 0}.robot-scan-wrap{max-width:900px;margin:22px auto 0}.robot-scan{display:block;width:100%;max-height:600px;aspect-ratio:1666/1092;object-fit:contain;background:#152027;border-radius:16px}.robot-note{padding:18px 20px;border-left:3px solid var(--accent);background:#eef4f4;color:var(--muted)}.robot-status{display:grid;grid-template-columns:1fr 1fr;gap:22px}.robot-status article{padding:20px;border:1px solid #d3e1e4;border-radius:12px}.robot-status ul{padding-left:20px;color:var(--muted)}@media(max-width:760px){.robot-hero,.robot-gallery,.robot-status{grid-template-columns:1fr}.robot-hero img{height:360px}.robot-gallery img{height:320px}.robot-hero{gap:20px}}
-
-    .robot-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0;padding:0;list-style:none;counter-reset:steps}
-    .robot-flow li{counter-increment:steps;border:1px solid #d3e1e4;border-radius:12px;padding:16px 18px;background:#f5f8f9;overflow-wrap:anywhere}
-    .robot-flow li::before{content:"0" counter(steps);display:block;color:#355566;font-size:.75rem;font-weight:650;letter-spacing:.08em}
-    .robot-flow strong{display:block;margin:3px 0}.robot-flow p{margin:0;font-size:.94rem;color:var(--muted)}
-    .robot-page section[id]{scroll-margin-top:1rem}
-    @media(max-width:760px){.robot-flow{grid-template-columns:1fr}}
-  </style>
-<link rel="stylesheet" href="../subpages.css?v=5"></head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A school robotics project: a LiDAR-guided mecanum robot built to follow a moving vacuum and navigate a marked course.">
+<title>LiDAR-guided robot · Po Chun Tseng Engineering</title>
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="../subpages.css?v=lidar-en">
+<style>
+  .robot-page{max-width:1080px}
+  .robot-page .robot-hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(1.2rem,4vw,3rem);margin:1.15rem 0 2.75rem}
+  .robot-page h1{font-size:clamp(2.55rem,7vw,4.7rem);line-height:.99;letter-spacing:-.055em;margin:.45rem 0 1.25rem}
+  .robot-page h2{font-size:clamp(1.8rem,4.25vw,2.85rem);line-height:1.12;letter-spacing:-.035em;margin:.4rem 0 1.05rem}
+  .robot-page h3{font-size:1.24rem;line-height:1.25;margin:0 0 .45rem}
+  .robot-page section{scroll-margin-top:5rem}
+  .robot-page .robot-section{padding:2.55rem 0;border-top:1px solid var(--line)}
+  .robot-page .robot-copy{max-width:45rem}
+  .robot-page .robot-copy p{color:var(--muted)}
+  .robot-page .visual{margin:0;min-width:0}
+  .robot-page .visual img,.robot-page .visual video{display:block;width:100%;height:auto;border-radius:16px}
+  .robot-page .visual img{border:1px solid var(--line);background:#f6f7f8}
+  .robot-page .hero-img img{aspect-ratio:4 / 3;object-fit:contain;max-height:420px}
+  .robot-page figcaption{margin:.55rem 0 0;color:var(--muted);font-size:.875rem;line-height:1.45}
+  .robot-page .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin:1.35rem 0}
+  .robot-page .duo img{aspect-ratio:4 / 3;object-fit:contain}
+  .robot-page .decision-rows{display:grid;gap:1rem;margin:1.25rem 0 1.55rem;max-width:58rem}
+  .robot-page .decision-rows p{margin:0;color:var(--muted)}
+  .robot-page .diagram{margin-top:1.35rem}
+  .robot-page .diagram a{display:block}
+  .robot-page .scan{max-width:52rem;margin:1.3rem 0 1.6rem}
+  .robot-page .scan video{aspect-ratio:1040 / 528;background:#2f2f2f}
+  .robot-page .demo video{aspect-ratio:16 / 9;background:#151720;object-fit:contain}
+  .robot-page .result-end{display:grid;grid-template-columns:1.4fr 1fr;gap:1.25rem;align-items:center;margin-top:1.5rem}
+  .robot-page .result-end p{margin:0;color:var(--muted)}
+  .robot-page .result-fact{padding:.7rem 0 .7rem 1rem;border-left:3px solid var(--accent)}
+  @media(max-width:720px){.robot-page .robot-hero,.robot-page .duo,.robot-page .result-end{grid-template-columns:1fr}.robot-page section{scroll-margin-top:3rem}.robot-page .robot-section{padding:2rem 0}.robot-page .hero-img img{max-height:340px}}
+</style>
+</head>
 <body class="case-study">
-  <a class="skip" href="#main">Skip to content</a><header class="portfolio-header"><a class="portfolio-mark" href="../index.html" aria-label="Po Chun Tseng home">PC<span>.</span></a><span class="portfolio-name">Po Chun Tseng <span>/ Engineering</span></span><nav aria-label="Portfolio navigation"><a href="../index.html#work">All projects</a><a href="../frc/index.html">FRC</a><a href="../projects/software.html">Software</a><a href="../projects/research.html">Research</a><a href="../channel.html">Channel</a></nav></header>
-  <main id="main" class="page robot-page">
-    <a class="more return-home" href="../index.html#builds">← Back to all projects</a>
-    <section class="robot-hero">
-      <div><div class="kicker">School team project · ESP32 · LiDAR · Mecanum drive</div>
-        <h1>LiDAR robot that follows a target</h1>
-        <p class="robot-lead">Our team built an omnidirectional robot to follow a moving robot vacuum in a walled course. The challenge was telling the vacuum apart from the walls using only a 2D scan, then using that information to drive a chassis that could move sideways as well as turn.</p>
-        <div class="robot-tags"><span>YDLIDAR X3</span><span>ESP32 + Wi-Fi</span><span>Python perception &amp; control</span><span>GY-85 gyro</span></div>
-      </div>
-      <img src="../assets/following-robot-top.jpg" alt="Top view of the team’s four-wheel mecanum robot">
-    </section>
-    <section class="robot-section" id="system">
-      <div class="kicker">01 / SYSTEM OVERVIEW</div><h2>From scan points to wheel commands</h2>
-      <ol class="robot-flow">
-        <li><strong>Read the scan</strong><p>The ESP32 receives range data from the rotating LiDAR and sends scans to a laptop over Wi-Fi.</p></li>
-        <li><strong>Separate target from walls</strong><p>Python groups nearby points, tests their shape, and rejects candidates that continue along a wall.</p></li>
-        <li><strong>Move the chassis</strong><p>The laptop sends forward, strafe, and turn commands back to the ESP32, which mixes them into four wheel outputs.</p></li>
-      </ol>
-      <p>The first wireless prototype used Bluetooth. The visualization downsampled the scan and limited how often it refreshed. Wi-Fi gave us a way to use full scans in the controller; we did not measure the end-to-end latency improvement.</p>
-    </section>
-    <section class="robot-section" id="tracking">
-      <div class="kicker">02 / TARGET TRACKING</div><h2>The vacuum did not always look flat</h2>
-      <p>The first detector looked for a short, nearly straight segment from a box mounted on the vacuum. It could miss the vacuum when the box was viewed diagonally: at that angle, the scan could show two faces meeting at a corner rather than one clean line.</p>
-      <p>We added near-right-angle candidates alongside short flat faces. We also rejected candidates continuous with a longer wall and favored the closest plausible candidate when updating the track. The goal was to keep using the same target as its apparent shape changed, not to recognize arbitrary objects.</p>
-      <div class="robot-note"><strong>What this does not solve:</strong> rejecting walls as target candidates is not obstacle avoidance. Tracking accuracy and recovery after losing the target still need repeated tests.</div>
-    </section>
-    <section class="robot-section" id="control">
-      <div class="kicker">03 / LOCALIZATION &amp; DRIVE CONTROL</div><h2>Replace timed replay with pose feedback</h2>
-      <p>Replaying recorded drive commands assumed that the mecanum wheels would move the robot the same distance every run. In practice, traction changes let the error build up. For the course-navigation prototype, we used LiDAR returns from the walls to estimate pose, with a GY-85 gyro assisting heading estimation.</p>
-      <p>Small controller outputs could also fail to start the drivetrain. We added separate feedforward terms for forward, sideways, and turning motion to overcome static friction, and built a three-axis tuning tool so each response could be tested independently.</p>
-    </section>
-    <section class="robot-section" id="hardware">
-      <div class="kicker">04 / HARDWARE ITERATION</div><h2>Bring the scan plane down to the course</h2>
-      <p>Early scans sometimes missed low walls. We lowered the LiDAR into the printed chassis and raised the course walls so the scan plane was more likely to hit them. Two TB6612FNG drivers power four TT gear motors; the ESP32 and LiDAR use a separate USB power bank from the motor supply.</p>
-      <div class="robot-gallery">
-        <figure><img src="../assets/following-robot-cad-top.jpg" alt="CAD model of the mecanum chassis, controller opening, and circular LiDAR mount" loading="lazy"><figcaption>Chassis CAD: sensor and controller placement above the four-wheel drivetrain.</figcaption></figure>
-        <figure><img src="../assets/following-robot-wiring.jpg" alt="Underside of the robot showing the four motors and wiring" loading="lazy"><figcaption>Underside: motor wiring and power distribution.</figcaption></figure>
-      </div>
-      <p class="hint"><a href="../assets/following-robot-cad-layout.jpg">View the underside CAD layout</a></p>
-    </section>
-    <section class="robot-section" id="tests">
-      <div class="kicker">05 / PROTOTYPE TESTS</div><h2>What the footage shows</h2>
-      <p>The scan clip shows the LiDAR visualization during sensor bring-up. The drive clip shows the earlier Bluetooth manual-control stage. Neither clip is a full autonomous mission result.</p>
-      <div class="robot-scan-wrap"><video class="robot-scan" controls playsinline preload="metadata" aria-label="Early LiDAR scan visualization"><source src="../assets/following-robot-lidar-scan.mp4" type="video/mp4">Your browser does not support this video.</video></div>
-      <div class="robot-video-wrap"><video class="robot-video" controls playsinline preload="metadata" aria-label="Early manual mecanum drive test"><source src="../assets/following-robot-demo.mp4?v=seek1" type="video/mp4">Your browser does not support this video.</video></div>
-      <p class="hint" style="text-align:center">Early drivetrain test · Bluetooth keyboard control</p>
-      <div class="robot-status">
-        <article><h3>Implemented in the prototype</h3><ul><li>Wi-Fi scan and command link</li><li>Flat-face and corner target candidates</li><li>Wall-based localization with gyro-assisted heading</li></ul></article>
-        <article><h3>Still to validate</h3><ul><li>How often the tracker loses or switches targets</li><li>How precisely the robot returns to its starting point</li><li>Whether it completes the full seven-minute following challenge consistently</li></ul></article>
-      </div>
-    </section>
-  </main>
-  <footer><strong>LiDAR-guided robot · School team project</strong><p>Mecanum drivetrain, 2D perception, and feedback control.</p></footer>
+<a class="skip" href="#main">Skip to content</a>
+<header class="portfolio-header"><a class="portfolio-mark" href="../index.html" aria-label="Po Chun Tseng home">PC<span>.</span></a><span class="portfolio-name">Po Chun Tseng <span>/ Engineering</span></span><nav aria-label="Portfolio navigation"><a href="../index.html#work">All projects</a><a href="../frc/index.html">FRC</a><a href="../projects/software.html">Software</a><a href="../projects/research.html">Research</a><a href="../channel.html">Channel</a></nav></header>
+<main id="main" class="page robot-page">
+  <section id="brief" class="robot-hero" aria-labelledby="page-title">
+    <div class="robot-copy">
+      <div class="kicker">01 / THE PROJECT BRIEF</div>
+      <h1 id="page-title">LiDAR-guided robot</h1>
+      <p>Our team had to build a robot that could follow a moving robot vacuum for seven minutes inside a walled course, then return to its starting zone. The course-navigation task also required the robot to drive a marked route and find its way back to Start.</p>
+      <p>The sensors had to answer two different questions: <strong>Where is the vacuum?</strong> and <strong>Where are we on the course?</strong> We used the same 2D scan for both.</p>
+    </div>
+    <figure class="visual hero-img">
+      <img src="../assets/following-robot-top.jpg" alt="Overhead view of the team’s four-wheel mecanum robot, with its sensor and power bank on top">
+      <figcaption>Our school team’s robot, built around an ESP32 and four mecanum wheels.</figcaption>
+    </figure>
+  </section>
+  <section id="decisions" class="robot-section" aria-labelledby="decisions-title">
+    <div class="kicker">02 / DESIGN DECISIONS</div>
+    <h2 id="decisions-title">Build around what the robot can see</h2>
+    <div class="duo">
+      <figure class="visual"><img src="../assets/following-robot-cad-top.jpg" alt="CAD view of the printed chassis, ESP32 opening, and LiDAR mount" loading="lazy"><figcaption>Chassis CAD: a printed body let us place the sensor and route the controller’s wiring below the deck.</figcaption></figure>
+      <figure class="visual"><img src="../assets/following-robot-wiring.jpg" alt="Underside of the mecanum chassis, with gear motors and their wiring" loading="lazy"><figcaption>Underside of the build: four geared motors and the motor wiring.</figcaption></figure>
+    </div>
+    <div class="decision-rows">
+      <div><h3>Choose a full scan instead of one distance reading</h3><p>A single range reading could not tell a vacuum near a wall from the wall itself. With a YDLIDAR X3 we could compare shapes around the robot. A box on the vacuum gave us a short flat face head-on and a near-right-angle corner in a diagonal view. We updated the detector to accept both and to reject segments that continued along a wall. When low walls were missing from the scan, we lowered the LiDAR into the chassis and raised the walls.</p></div>
+      <div><h3>Use feedback instead of replaying commands</h3><p>Mecanum wheels let the robot strafe without turning, but a recorded command sequence drifted when the wheels slipped. We switched to fitting LiDAR returns to the course walls and used the GY-85 gyro to assist heading. Moving scan processing to a laptop over Wi-Fi let Python work with full scans while the ESP32 handled the four motors.</p></div>
+      <div><h3>Separate motor power from sensing</h3><p>A 4.5 V battery pack supplied the motors through two TB6612FNG drivers. A separate USB power bank supplied the ESP32 and LiDAR, with a shared signal ground. The goal was to keep changing motor loads from disturbing the controller and sensor supply.</p></div>
+    </div>
+    <figure class="visual scan">
+      <h3>Collecting LiDAR data</h3>
+      <video controls playsinline preload="metadata" poster="../assets/lidar-scan-poster.jpg" aria-label="Live YDLIDAR X3 data capture showing a 360-degree plot and sensor readings">
+        <source src="../assets/following-robot-lidar-scan-en.mp4" type="video/mp4">
+        Your browser cannot play the embedded video. <a href="../assets/following-robot-lidar-scan-en.mp4">Open the local MP4</a>.
+      </video>
+      <figcaption>Early sensor test: each dot is a distance measurement. Flat surfaces show up as lines of points, while the live readings show the scan frequency, sample rate, and point count.</figcaption>
+    </figure>
+    <figure class="visual diagram">
+      <a href="../assets/lidar-wiring-diagram.png"><img src="../assets/lidar-wiring-diagram.png" width="3000" height="1380" alt="Project wiring diagram showing separate motor and logic power, shared ground, LiDAR UART, GY-85 I²C, and the ESP32 connections to both motor drivers" loading="lazy"></a>
+      <figcaption>English translation of the wiring diagram from our engineering journal. Select it to view the full-size image. It records the design; driver standby and logic pins, IMU power, and driver channel assignments were marked for verification.</figcaption>
+    </figure>
+  </section>
+  <section id="result" class="robot-section" aria-labelledby="result-title">
+    <div class="kicker">03 / FINAL COURSE DEMO</div>
+    <h2 id="result-title">Watch the robot find its way home</h2>
+    <figure class="visual demo">
+      <video controls playsinline preload="metadata" poster="../assets/lidar-demo-poster.jpg" aria-label="Synchronized recording of the robot on the course and its LiDAR position display">
+        <source src="../assets/following_robot_side_by_side.mp4" type="video/mp4">
+        Your browser cannot play the embedded video. <a href="../assets/following_robot_side_by_side.mp4">Open the local MP4</a>.
+      </video>
+      <figcaption>Left: live course footage. Right: synchronized LiDAR operator view, showing the estimated pose and marked route. A cross marks times when one recording is unavailable.</figcaption>
+    </figure>
+    <div class="result-end">
+      <figure class="visual">
+        <img src="../assets/lidar-course-complete.jpg" width="1150" height="646" alt="End of the operator recording showing the robot’s estimated pose in the green Start box and the text Course complete" loading="lazy">
+        <figcaption>Final operator frame: “Course complete,” with the estimated pose in the Start box.</figcaption>
+      </figure>
+      <div class="result-fact"><h3>The navigation run ended at Start</h3><p>The recording shows the robot driving the marked course and approaching the starting zone. At the end, the LiDAR interface shows its estimated pose inside Start and the motors off. This is the course-navigation demo, not a timed seven-minute vacuum-following run.</p></div>
+    </div>
+  </section>
+</main>
+<footer><strong>LiDAR-guided robot · School team project</strong><p>Mecanum drivetrain, 2D perception, and feedback control.</p></footer>
 </body>
 </html>
